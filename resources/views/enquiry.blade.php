@@ -3,15 +3,110 @@
 
 @push('styles')
 <style>
-  .contact-info-card { background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; height: 100%; }
-  .contact-info-header { background: var(--primary); color: white; padding: 20px; font-weight: 600; font-size: 1.2rem; }
-  .contact-info-body { padding: 30px; }
-  .contact-item { display: flex; align-items: flex-start; margin-bottom: 25px; }
-  .contact-icon { width: 45px; height: 45px; border-radius: 50%; background: #f8f9fa; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--secondary); margin-right: 15px; flex-shrink: 0; border: 1px solid #eee; }
-  .contact-text h5 { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
-  .contact-text p, .contact-text a { margin: 0; color: #666; text-decoration: none; font-size: 0.95rem; line-height: 1.5; }
-  .contact-text a:hover { color: var(--primary); }
-  .map-container { width: 100%; height: 250px; border-radius: 8px; overflow: hidden; border: 1px solid #eee; }
+  .contact-info-card { 
+    background: white; 
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+    overflow: hidden; 
+    height: 100%; 
+  }
+
+  .contact-info-header { 
+    background: var(--primary); 
+    color: white; 
+    padding: clamp(15px, 2vw, 20px); 
+    font-weight: 600; 
+    font-size: clamp(1rem, 1.8vw, 1.2rem); 
+  }
+
+  .contact-info-body { 
+    padding: clamp(20px, 4vw, 30px); 
+  }
+
+  .contact-item { 
+    display: flex; 
+    align-items: flex-start; 
+    margin-bottom: clamp(18px, 4vw, 25px); 
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-icon { 
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; 
+    background: #f8f9fa; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: clamp(1rem, 1.5vw, 1.2rem); 
+    color: var(--secondary); 
+    margin-right: 15px; 
+    flex-shrink: 0; 
+    border: 1px solid #eee; 
+  }
+
+  .contact-text h5 { 
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem); 
+    font-weight: 700; 
+    color: var(--dark); 
+    margin-bottom: 5px; 
+  }
+
+  .contact-text p, 
+  .contact-text a { 
+    margin: 0; 
+    color: #666; 
+    text-decoration: none; 
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem); 
+    line-height: 1.5; 
+  }
+
+  .contact-text a:hover { 
+    color: var(--primary); 
+  }
+
+  .map-container { 
+    width: 100%; 
+    height: clamp(200px, 40vw, 250px); 
+    border-radius: 8px; 
+    overflow: hidden; 
+    border: 1px solid #eee; 
+  }
+
+  @media (max-width: 768px) {
+    .contact-info-body {
+      padding: 20px;
+    }
+
+    .contact-item {
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-info-header {
+      padding: 15px;
+    }
+
+    .contact-info-body {
+      padding: 15px;
+    }
+
+    .contact-item {
+      margin-bottom: 15px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+    }
+
+    .map-container {
+      height: 200px;
+    }
+  }
 </style>
 @endpush
 

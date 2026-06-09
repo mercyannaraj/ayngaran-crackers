@@ -6,32 +6,49 @@
   .safety-header {
     background: var(--secondary);
     color: white;
-    padding: 40px 0;
+    padding: clamp(30px, 5vw, 40px) 15px;
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: clamp(30px, 5vw, 40px);
+    height: auto !important;
+    min-height: 200px;
+    background-size: cover !important;
+    background-position: center !important;
+    background-attachment: scroll !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+  
   .safety-header h1 {
     font-weight: 700;
     margin: 0;
-    margin-top: 50px;
     text-shadow: 2px 2px 4px gray;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
   }
+
+  .safety-header p {
+    font-size: clamp(0.9rem, 2vw, 1rem) !important;
+  }
+
   .safety-content {
     max-width: 900px;
     margin: 0 auto;
-    padding: 20px;
+    padding: clamp(15px, 3vw, 20px);
   }
+
   .safety-card {
     background: #fff;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    padding: 30px;
-    margin-bottom: 30px;
+    padding: clamp(20px, 4vw, 30px);
+    margin-bottom: clamp(20px, 3vw, 30px);
     border-left: 5px solid #25d366;
   }
+
   .safety-card.danger {
     border-left-color: #e81c62;
   }
+
   .safety-card h4 {
     font-weight: 700;
     color: var(--dark);
@@ -39,26 +56,71 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
   }
+
   .safety-list {
     list-style: none;
     padding: 0;
   }
+
   .safety-list li {
-    margin-bottom: 10px;
+    margin-bottom: clamp(8px, 1.5vw, 10px);
     padding-left: 25px;
     position: relative;
     color: #555;
     line-height: 1.6;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
   }
+
   .safety-list li::before {
     content: "✅";
     position: absolute;
     left: 0;
     top: 2px;
   }
+
   .safety-list.danger-list li::before {
     content: "❌";
+  }
+
+  @media (max-width: 768px) {
+    .safety-header {
+      min-height: 180px;
+    }
+
+    .safety-card {
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .safety-header {
+      min-height: 150px;
+      padding: 20px 10px;
+    }
+
+    .safety-content {
+      padding: 10px;
+    }
+
+    .safety-card {
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .safety-card h4 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .safety-list li {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      padding-left: 22px;
+    }
   }
 </style>
 @endpush

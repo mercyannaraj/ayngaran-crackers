@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('enquiries', function (Blueprint $table) {
-            $table->string('subject')->nullable()->after('email');
+            if (!Schema::hasColumn('enquiries', 'subject')) {
+                $table->string('subject');
+            }
         });
     }
 

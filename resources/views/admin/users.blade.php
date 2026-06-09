@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Users - Ayngaran Admin</title>
+    <title>Users - Mercy Crackers</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -35,7 +35,7 @@
 <body>
 <div class="dash">
     <div class="sidebar">
-        <div class="sidebar-brand"><i class="fas fa-store me-2"></i> Ayngaran Admin</div>
+        <div class="sidebar-brand"><i class="fas fa-store me-2"></i> Mercy Crackers</div>
         <a href="{{ route('admin.dashboard') }}"  class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
         <a href="{{ route('admin.enquiries') }}"  class="nav-item"><i class="fas fa-envelope"></i> Enquiries</a>
         <a href="{{ route('admin.products') }}"   class="nav-item"><i class="fas fa-box"></i> Products</a>

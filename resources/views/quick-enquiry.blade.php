@@ -6,24 +6,28 @@
     .enquiry-header {
       background: var(--secondary);
       color: white;
-      padding: 40px 0;
+      padding: clamp(30px, 5vw, 40px) 15px;
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: clamp(30px, 5vw, 40px);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .enquiry-header h1 {
       font-weight: 700;
       margin: 0;
-      margin-top: 90px;
       text-shadow: 2px 2px 4px gray;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
     }
 
     .category-title {
       color: #e81c62;
-      padding: 30px 0 10px 0;
+      padding: clamp(20px, 4vw, 30px) 0 10px 0;
       font-weight: 800;
-      font-size: 1.2rem;
-      margin-left: 70px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      margin-left: clamp(0, 5vw, 70px);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -32,11 +36,19 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(232, 28, 98, 0.08);
-      margin-bottom: 40px;
-      margin-left: 70px;
-      margin-right: -60px;
+      margin-bottom: clamp(30px, 5vw, 40px);
+      margin-left: clamp(0, 5vw, 70px);
+      margin-right: clamp(0, -5vw, -60px);
       background: white;
       border: 1px solid rgba(232, 28, 98, 0.1);
+      overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+      .table-responsive {
+        margin-left: 0;
+        margin-right: 0;
+      }
     }
 
     .table { 
@@ -44,6 +56,8 @@
       border-collapse: separate;
       border-spacing: 0;
       width: 100%;
+      font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+      min-width: 600px;
     }
 
     .table thead th {
@@ -52,8 +66,8 @@
       font-weight: 700;
       border: none !important;
       vertical-align: middle;
-      padding: 16px 14px;
-      font-size: 0.9rem;
+      padding: clamp(12px, 2vw, 16px) clamp(10px, 1.5vw, 14px);
+      font-size: clamp(0.75rem, 1.3vw, 0.9rem);
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
@@ -68,10 +82,10 @@
 
     .table td {
       vertical-align: middle;
-      padding: 14px 12px;
+      padding: clamp(10px, 2vw, 14px) clamp(8px, 1.5vw, 12px);
       border-bottom: 1px solid #f2f2f2;
       color: #444;
-      font-size: 0.95rem;
+      font-size: clamp(0.8rem, 1.5vw, 0.95rem);
     }
 
     .table tbody tr:last-child td {
@@ -79,16 +93,17 @@
     }
 
     .qty-input {
-      width: 75px;
+      width: clamp(60px, 10vw, 75px);
       text-align: center;
       border: 2px solid #fce4ee;
       border-radius: 8px;
-      padding: 8px 5px;
+      padding: clamp(6px, 1.5vw, 8px) 5px;
       font-weight: 600;
       color: #e81c62;
       background: #fffafa;
       transition: all 0.3s;
       outline: none;
+      font-size: clamp(0.8rem, 1.2vw, 0.95rem);
     }
 
     .qty-input:focus {
@@ -100,13 +115,13 @@
     .price-col {
       font-weight: 800;
       color: #e81c62;
-      font-size: 1.15rem;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
     }
 
     .old-price {
       text-decoration: line-through;
       color: #adb5bd;
-      font-size: 0.9rem;
+      font-size: clamp(0.75rem, 1.2vw, 0.9rem);
       font-weight: 500;
     }
 
@@ -117,15 +132,29 @@
       padding: 4px 10px;
       border-radius: 8px;
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+      white-space: nowrap;
     }
 
     .sticky-sidebar { 
       position: fixed; 
       right: 15px; 
       top: 120px; 
-      width: 300px;
+      width: clamp(280px, 80vw, 300px);
       z-index: 1040;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+      .sticky-sidebar {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        top: auto;
+        right: auto;
+      }
     }
 
     /* ── Summary Box ── */
@@ -139,7 +168,7 @@
 
     .summary-box-header {
       background: linear-gradient(135deg, #e81c62 0%, #ff6fab 100%);
-      padding: 16px 20px;
+      padding: clamp(12px, 2vw, 16px) clamp(15px, 3vw, 20px);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -147,7 +176,7 @@
     .summary-box-header h4 {
       color: white;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
       margin: 0;
       letter-spacing: 0.3px;
     }
@@ -330,7 +359,7 @@
                           <span class="old-price">₹{{ $product->old_price ?: $product->price }}</span>
                         </td>
                         <td class="text-center">
-                          <span class="discount-col">{{ $product->discount }}% OFF</span>
+                          <span class="discount-col">{{ $product->discount ?? 0 }}% OFF</span>
                         </td>
                         <td class="text-center price-col">₹{{ $product->price }}</td>
                         <td class="text-center text-muted">{{ $product->per }}</td>

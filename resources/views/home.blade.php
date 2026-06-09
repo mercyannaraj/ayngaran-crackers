@@ -1,16 +1,16 @@
 @extends('layouts.app')
-@section('title', 'Ayngaran Crackers - Online Shop')
+@section('title', 'Mercy Crackers - Online Shop')
 
 @push('styles')
   <style>
     /* ABOUT SECTION */
     .about-section {
-      padding: 80px 0;
+      padding: clamp(40px, 8vw, 80px) 15px;
       background-color: #fff;
     }
 
     .about-title {
-      font-size: 2rem;
+      font-size: clamp(1.5rem, 4vw, 2rem);
       font-weight: 700;
       color: var(--dark);
       margin-bottom: 20px;
@@ -18,7 +18,7 @@
 
     .about-text {
       color: #666;
-      font-size: 1rem;
+      font-size: clamp(0.9rem, 2vw, 1rem);
       line-height: 1.8;
       margin-bottom: 30px;
     }
@@ -34,12 +34,14 @@
       display: flex;
       align-items: center;
       color: #444;
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
     }
 
     .about-list li i {
       color: var(--primary);
       font-size: 1.2rem;
       margin-right: 10px;
+      flex-shrink: 0;
     }
 
     .about-img-wrapper {
@@ -47,6 +49,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      margin-top: 30px;
     }
 
     .about-img-wrapper::before {
@@ -60,9 +63,9 @@
 
     .about-img {
       width: 100%;
-      max-width: 450px;
+      max-width: clamp(250px, 80vw, 450px);
       border-radius: 50%;
-      border: 15px solid white;
+      border: clamp(8px, 2vw, 15px) solid white;
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
       z-index: 1;
     }
@@ -70,10 +73,11 @@
     /* CATEGORIES SECTION */
     .categories-section {
       background-color: #d2effcff;
-      padding: 60px 0;
-      width: 90%;
+      padding: clamp(40px, 8vw, 60px) 15px;
+      width: 95%;
       margin: 0 auto;
       border-radius: 20px;
+      position: relative;
     }
 
     .categories-section::after {
@@ -85,6 +89,13 @@
       height: 200px;
       border: 20px solid rgba(0, 123, 255, 0.1);
       border-radius: 50%;
+      display: none;
+    }
+
+    @media (min-width: 992px) {
+      .categories-section::after {
+        display: block;
+      }
     }
 
     .cat-box {
@@ -93,14 +104,14 @@
       overflow: hidden;
       box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
       text-align: center;
-      padding-bottom: 30px;
+      padding-bottom: 20px;
       transition: all 0.3s;
       height: 100%;
       border-bottom: 3px solid transparent;
     }
 
     .cat-box:hover {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
       border-bottom: 3px solid var(--secondary);
     }
@@ -109,16 +120,16 @@
       background: var(--secondary);
       color: white;
       display: inline-block;
-      padding: 8px 25px;
+      padding: clamp(6px, 1.5vw, 8px) clamp(15px, 3vw, 25px);
       border-radius: 0 0 20px 20px;
       font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 30px;
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      margin-bottom: 20px;
     }
 
     .cat-img-box {
-      width: 160px;
-      height: 160px;
+      width: clamp(120px, 25vw, 160px);
+      height: clamp(120px, 25vw, 160px);
       margin: 0 auto;
       border-radius: 50%;
       padding: 10px;
@@ -132,7 +143,6 @@
       object-fit: cover;
     }
 
-
     /* Hero-section Button */
     .btn-split-enquiry {
       display: inline-flex;
@@ -140,25 +150,25 @@
       text-decoration: none;
       border-radius: 10px;
       overflow: hidden;
-      font-size: 14px;
+      font-size: clamp(12px, 2vw, 14px);
       font-weight: 500;
       border: none;
     }
 
     .btn-split-enquiry .split-main {
-      padding: 11px 22px;
+      padding: clamp(8px, 2vw, 11px) clamp(15px, 3vw, 22px);
       background: #ffffff;
       color: #993556;
       transition: background 0.25s, color 0.25s;
     }
 
     .btn-split-enquiry .split-icon {
-      padding: 9.5px 13px;
+      padding: clamp(7px, 2vw, 9.5px) clamp(10px, 2vw, 13px);
       background: #FBEAF0;
       color: #D4537E;
       display: flex;
       align-items: center;
-      font-size: 16px;
+      font-size: clamp(14px, 2vw, 16px);
       transition: background 0.25s, color 0.25s;
     }
 
@@ -170,7 +180,51 @@
     .btn-split-enquiry:hover .split-icon {
       background: #ffffff;
       color: #993556;
-      padding-left: 18px;
+      padding-left: clamp(15px, 3vw, 18px);
+    }
+
+    @media (max-width: 768px) {
+      .about-section {
+        padding: 40px 15px;
+      }
+
+      .about-img-wrapper {
+        margin-top: 30px;
+      }
+
+      .about-list li {
+        margin-bottom: 12px;
+      }
+
+      .categories-section {
+        width: 100%;
+        padding: 30px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-section {
+        padding: 30px 10px;
+      }
+
+      .about-title {
+        margin-bottom: 15px;
+      }
+
+      .about-list li {
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+      }
+
+      .categories-section {
+        width: 100%;
+        padding: 20px 10px;
+      }
+
+      .cat-tag {
+        margin-bottom: 15px;
+        font-size: 0.8rem;
+      }
     }
   </style>
 @endpush
@@ -180,11 +234,11 @@
   {{-- HERO --}}
   <section class="hero-section"
     style="background: url('{{ asset('images/blue-back-ground.webp') }}') center center / cover no-repeat;">
-    <img src="{{ asset('images/logo-removed-back.png') }}" alt="Ayngaran Crackers"
+    <img src="{{ asset('images/mercy-crackers-logo.png') }}" alt="Mercy Crackers"
       style="max-width: 200px; margin-bottom: 20px;">
     <p class="section-subtitle" style="color: #fff; letter-spacing: 4px; text-shadow: 2px 2px 3px gray">Let us Celebrate
       your Diwali with</p>
-    <h1>Ayngaran Crackers</h1>
+    <h1>Mercy Crackers</h1>
     <p class="mt-3" style="font-weight: 300; text-shadow: 2px 2px 3px gray">🛒 200+ CRACKERS VARIETIES</p>
     <a href="{{ url('quick-enquiry') }}" class="btn-split-enquiry mt-2">
       <span class="split-main">Quick Enquiry</span>
@@ -221,15 +275,12 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <p class="section-subtitle" style="text-align: left;">ABOUT US</p>
-          <h2 class="about-title">Welcome to Ayngaran Crackers</h2>
+          <h2 class="about-title">Welcome to Mercy Crackers</h2>
           <p class="about-text">
-            Ayngaran Crackers is one of the leading crackers shop in Sivakasi, Tamil Nadu. We provide the best crackers
-            online in India at unbelievable prices.<br><br>
-            Crackers are synonymous with celebrations. Establishing Ayngaran Crackers as a platform for fireworks gives
-            customers an unprecedented access to pick and choose the products of their choice, review the end products
-            received and rate the supplier directly.
+            Mercy Crackers is a trusted fireworks retailer based in Sivakasi, Tamil Nadu, offering a wide range of quality crackers and gift boxes at affordable prices.<br><br>
+            With a strong commitment to quality, safety, and customer satisfaction, we bring premium fireworks directly from Sivakasi to customers across India. Our goal is to make every celebration brighter, safer, and more memorable with products that deliver joy and excitement.
           </p>
-          <h4 class="mb-4" style="font-weight: 600;">Benefits of Ayngaran Crackers</h4>
+          <h4 class="mb-4" style="font-weight: 600;">Benefits of Mercy Crackers</h4>
           <ul class="about-list">
             <li><i class="far fa-check-circle"></i> Higher brand visibility</li>
             <li><i class="far fa-check-circle"></i> Cross country logistics</li>
@@ -242,13 +293,7 @@
         <div class="col-lg-6">
           <div class="about-img-wrapper">
             {{-- Placeholder for the circular fireworks image --}}
-            <img src="{{ asset('images/logo.jpeg') }}" alt="About Ayngaran Crackers" class="about-img">
-          </div>
-          <div class="text-center mt-4">
-            <h5 style="font-weight: 700; color: #444; line-height: 1.4;">
-              Licenced by <br>
-              <span style="color: #e81c62; font-size: 1.3rem;">Aarthi Traders</span>
-            </h5>
+            <img src="{{ asset('images/mercy-crackers-logo.png') }}" alt="About Mercy Crackers" class="about-img">
           </div>
         </div>
       </div>
@@ -268,18 +313,18 @@
             'One Sound Crackers' => asset('images/categories/one-sound-crackers.webp'),
             'Flower Pots' => asset('images/categories/flower-pots.jpg'),
             'Ground Chakkars' => asset('images/categories/ground-chakker.jpg'),
-            'Bijili Crackers' => asset('images/categories/Bijili Crackers.png'),
-            'Rockets' => asset('images/categories/rockets.jpg'),
+            'Bijili Crackers' => asset('images/categories/Bijili Crackers.jpg'),
+            'Rockets' => asset('images/categories/Rockets.webp'),
             'Bombs' => asset('images/categories/bombs.webp'),
-            'Peacock Series' => asset('images/categories/Peacock Series.jpg'),
+            'Garland Crackers' => asset('images/categories/garland-crackers.jpg'),
             'Festival Special Series' => asset('images/categories/Festival Special Series.jpg'),
-            'Fancy Fountain and Multicolor Shower' => asset('images/categories/Fancy Fountain and Multicolor Shower.avif'),
+            'Fancy Fountain' => asset('images/categories/Fancy Fountain.avif'),
             'Kids Special Fancy Series' => asset('images/categories/kids-special.jpg'),
             'Fancy Sky Shots' => asset('images/categories/Fancy Sky Shots.jpg'),
             'Sparklers Varieties' => asset('images/categories/Sparklers Varieties.avif'),
           ];
 
-          $displayCategories = ['One Sound Crackers', 'Flower Pots', 'Ground Chakkars', 'Bijili Crackers', 'Rockets', 'Bombs', 'Peacock Series', 'Festival Special Series', 'Fancy Fountain and Multicolor Shower', 'Kids Special Fancy Series', 'Fancy Sky Shots', 'Sparklers Varieties'];
+          $displayCategories = ['One Sound Crackers', 'Flower Pots', 'Ground Chakkars', 'Bijili Crackers', 'Rockets', 'Bombs', 'Garland Crackers', 'Festival Special Series', 'Fancy Fountain', 'Kids Special Fancy Series', 'Fancy Sky Shots', 'Sparklers Varieties'];
         @endphp
 
         @foreach($displayCategories as $catName)

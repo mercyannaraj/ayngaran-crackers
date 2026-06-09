@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Products - Ayngaran Admin</title>
+    <title>Products - Mercy Crackers</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -15,11 +15,13 @@
         body {
             background: #f1f5f9;
             font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
         }
 
         .dash {
             display: flex;
             min-height: 100vh;
+            flex-direction: row;
         }
 
         .sidebar {
@@ -30,11 +32,30 @@
             flex-direction: column;
             gap: 4px;
             flex-shrink: 0;
+            overflow-y: auto;
+            position: relative;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                width: 250px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
         }
 
         .sidebar-brand {
             color: #fff;
-            font-size: 15px;
+            font-size: clamp(12px, 2vw, 15px);
             font-weight: 600;
             padding: 0 0.5rem 1rem;
             border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
@@ -48,7 +69,7 @@
             padding: 10px 12px;
             border-radius: 8px;
             color: rgba(255, 255, 255, 0.75);
-            font-size: 13px;
+            font-size: clamp(11px, 1.5vw, 13px);
             text-decoration: none;
             transition: background 0.2s;
         }
@@ -65,8 +86,14 @@
 
         .main {
             flex: 1;
-            padding: 1.5rem;
+            padding: clamp(1rem, 2vw, 1.5rem);
             overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: clamp(0.75rem, 1.5vw, 1rem);
+            }
         }
 
         .topbar {
@@ -74,10 +101,12 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .topbar-title {
-            font-size: 16px;
+            font-size: clamp(14px, 2vw, 16px);
             font-weight: 600;
             color: #1e293b;
         }
@@ -96,7 +125,7 @@
         }
 
         .logout-btn {
-            font-size: 12px;
+            font-size: clamp(10px, 1.5vw, 12px);
             padding: 6px 14px;
             border-radius: 8px;
             border: 1px solid #e2e8f0;
@@ -115,29 +144,36 @@
             background: #fff;
             border-radius: 12px;
             border: 0.5px solid #e2e8f0;
-            padding: 1.2rem;
+            padding: clamp(0.75rem, 2vw, 1.2rem);
+            overflow-x: auto;
         }
 
         .card-title {
-            font-size: 14px;
+            font-size: clamp(12px, 1.5vw, 14px);
             font-weight: 600;
             color: #1e293b;
             margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .add-btn {
             background: #0d9488;
             color: #fff;
             border: none;
-            padding: 8px 18px;
+            padding: clamp(6px, 1.5vw, 8px) clamp(12px, 2vw, 18px);
             border-radius: 8px;
-            font-size: 13px;
+            font-size: clamp(11px, 1.5vw, 13px);
             font-weight: 500;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         .add-btn:hover {
@@ -148,8 +184,8 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 13px;
-            min-width: 900px;
+            font-size: clamp(11px, 1.3vw, 13px);
+            min-width: 800px;
         }
 
         thead tr {
@@ -157,9 +193,9 @@
         }
 
         th {
-            padding: 10px 14px;
+            padding: clamp(8px, 1.5vw, 10px) clamp(10px, 1.5vw, 14px);
             text-align: left;
-            font-size: 11px;
+            font-size: clamp(10px, 1.2vw, 11px);
             font-weight: 600;
             color: #94a3b8;
             letter-spacing: 0.5px;
@@ -168,7 +204,7 @@
         }
 
         td {
-            padding: 12px 14px;
+            padding: clamp(8px, 1.5vw, 12px) clamp(10px, 1.5vw, 14px);
             color: #1e293b;
             border-bottom: 0.5px solid #f1f5f9;
             vertical-align: middle;
@@ -183,10 +219,11 @@
         }
 
         .badge {
-            font-size: 10px;
+            font-size: clamp(9px, 1.2vw, 10px);
             padding: 4px 10px;
             border-radius: 20px;
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .b-active {
@@ -208,12 +245,13 @@
         }
 
         .action-btn {
-            font-size: 11px;
-            padding: 4px 10px;
+            font-size: clamp(9px, 1.2vw, 11px);
+            padding: 4px 8px;
             border-radius: 6px;
             border: none;
             cursor: pointer;
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .btn-edit {
@@ -228,7 +266,7 @@
 
         .code-badge {
             font-family: monospace;
-            font-size: 11px;
+            font-size: clamp(9px, 1.2vw, 11px);
             background: #f1f5f9;
             color: #475569;
             padding: 3px 8px;
@@ -239,7 +277,7 @@
         .price-actual {
             color: #94a3b8;
             text-decoration: line-through;
-            font-size: 12px;
+            font-size: clamp(11px, 1.3vw, 12px);
         }
 
         .price-final {
@@ -250,19 +288,21 @@
         .discount-badge {
             background: #FFF7ED;
             color: #C2410C;
-            font-size: 10px;
+            font-size: clamp(9px, 1.2vw, 10px);
             padding: 2px 7px;
             border-radius: 20px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .unit-badge {
             background: #EFF6FF;
             color: #3B82F6;
-            font-size: 10px;
+            font-size: clamp(9px, 1.2vw, 10px);
             padding: 3px 8px;
             border-radius: 6px;
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .qty-text {
@@ -293,9 +333,10 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.4);
-            z-index: 999;
+            z-index: 9999;
             align-items: center;
             justify-content: center;
+            padding: 10px;
         }
 
         .modal-overlay.show {
@@ -305,7 +346,7 @@
         .modal-box {
             background: #fff;
             border-radius: 16px;
-            padding: 1.5rem;
+            padding: clamp(1rem, 2vw, 1.5rem);
             width: 100%;
             max-width: 560px;
             max-height: 90vh;
@@ -313,14 +354,14 @@
         }
 
         .modal-title {
-            font-size: 15px;
+            font-size: clamp(13px, 1.5vw, 15px);
             font-weight: 600;
             color: #1e293b;
             margin-bottom: 1.2rem;
         }
 
         label {
-            font-size: 12px;
+            font-size: clamp(11px, 1.5vw, 12px);
             font-weight: 500;
             color: #64748b;
             margin-bottom: 5px;
@@ -331,10 +372,10 @@
         select,
         textarea {
             width: 100%;
-            padding: 9px 12px;
+            padding: clamp(7px, 1.5vw, 9px) clamp(10px, 1.5vw, 12px);
             border-radius: 8px;
             border: 1px solid #e2e8f0;
-            font-size: 13px;
+            font-size: clamp(12px, 1.5vw, 13px);
             color: #1e293b;
             margin-bottom: 1rem;
             outline: none;
@@ -357,20 +398,28 @@
             gap: 12px;
         }
 
+        @media (max-width: 768px) {
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .modal-footer {
             display: flex;
             justify-content: flex-end;
             gap: 10px;
             margin-top: 0.5rem;
+            flex-wrap: wrap;
         }
 
         .cancel-btn {
             background: #f1f5f9;
             color: #64748b;
             border: none;
-            padding: 8px 18px;
+            padding: clamp(7px, 1.5vw, 8px) clamp(12px, 2vw, 18px);
             border-radius: 8px;
-            font-size: 13px;
+            font-size: clamp(11px, 1.5vw, 13px);
             cursor: pointer;
         }
 
@@ -419,7 +468,7 @@
 
         {{-- SIDEBAR --}}
         <div class="sidebar">
-            <div class="sidebar-brand"><i class="fas fa-store me-2"></i> Ayngaran Admin</div>
+            <div class="sidebar-brand"><i class="fas fa-store me-2"></i> Mercy Crackers</div>
             <a href="{{ route('admin.dashboard') }}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
             <a href="{{ route('admin.enquiries') }}" class="nav-item"><i class="fas fa-envelope"></i> Enquiries</a>
             <a href="{{ route('admin.products') }}" class="nav-item active"><i class="fas fa-box"></i> Products</a>

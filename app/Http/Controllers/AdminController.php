@@ -12,7 +12,7 @@ class AdminController extends Controller
     // Login Page
     public function loginPage()
     {
-        if (Auth::check() && Auth::user()->is_admin == 1) {
+        if (Auth::check() && Auth::user()->usertype == 'admin') {
             return redirect()->route('admin.dashboard');
         }
         return view('admin.login');
@@ -27,7 +27,7 @@ class AdminController extends Controller
         ]);
 
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
-            if (Auth::user()->is_admin == 1) {
+            if (Auth::user()->usertype == 'admin') {
                 return redirect()->route('admin.dashboard');
             }
             Auth::logout();

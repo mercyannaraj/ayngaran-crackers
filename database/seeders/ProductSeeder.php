@@ -140,7 +140,21 @@ class ProductSeeder extends Seeder {
         }
 
         foreach ($products as $p) {
-            Product::create($p);
+            // Model-il illadha 'emoji' field-ai seeder loop-il irundhu neika
+            unset($p['emoji']); 
+
+            // Code mathum Name duplicate aagaama iruka check seidhu insert panum
+            Product::updateOrCreate(
+                ['code' => $p['code']], // unique key
+                [
+                    'name'       => $p['name'],
+                    'category'   => $p['category'] ?? 'fancy',
+                    'old_price'  => $p['old_price'],
+                    'price'      => $p['price'],
+                    'per'        => $p['per'] ?? '1 Box',
+                    'is_active'  => true
+                ]
+            );
         }
     }
 }

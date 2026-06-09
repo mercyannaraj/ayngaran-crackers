@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Payment - Ayngaran Crackers')
+@section('title', 'Payment - Mercy Crackers')
 
 @section('content')
   <div class="container py-5">

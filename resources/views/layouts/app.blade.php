@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Ayngaran Crackers')</title>
+    <title>@yield('title', 'Mercy Crackers')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -48,21 +48,28 @@
         .navbar {
             background: rgba(255, 255, 255, 0.95) !important;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            padding: 15px 0;
+            padding: 12px 0;
             transition: all 0.3s;
         }
 
         .navbar-brand {
             color: var(--dark) !important;
-            font-size: 1.5rem;
+            font-size: clamp(1rem, 3vw, 1.5rem);
             font-weight: 700;
         }
 
         .nav-link {
             color: var(--dark) !important;
             font-weight: 500;
-            margin: 0 10px;
+            margin: 5px 0;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
             transition: color 0.3s;
+        }
+
+        @media (min-width: 992px) {
+            .nav-link {
+                margin: 0 10px;
+            }
         }
 
         .nav-link:hover,
@@ -76,7 +83,8 @@
             font-weight: 600;
             border: none;
             border-radius: 30px;
-            padding: 10px 25px;
+            padding: 8px 20px;
+            font-size: clamp(0.8rem, 1.2vw, 1rem);
             transition: all 0.3s;
         }
 
@@ -87,42 +95,72 @@
             box-shadow: 0 4px 10px rgba(232, 62, 140, 0.3);
         }
 
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 0;
+            }
+            .btn-primary-custom {
+                margin-top: 10px;
+                margin-left: 0 !important;
+            }
+        }
+
         /* HERO */
         .hero-section {
             background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('{{ asset('images/front background.jpg') }}') center/cover no-repeat;
-            min-height: 80vh;
+            min-height: 70vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             color: white;
-            padding: 60px 20px;
+            padding: 40px 20px;
             position: relative;
         }
 
         .hero-section h1 {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
             font-weight: 700;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
         }
 
         .hero-section p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            margin-bottom: 20px;
+        }
+
+        .hero-section img {
+            max-width: 150px !important;
+            width: 100% !important;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 60vh;
+                padding: 30px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                min-height: 50vh;
+                padding: 20px 10px;
+            }
         }
 
         /* COUNTDOWN */
         .countdown-bar {
             background: var(--primary);
             color: white;
-            padding: 20px 0;
+            padding: clamp(15px, 3vw, 20px) 15px;
             text-align: center;
             font-weight: 700;
             position: relative;
-            margin-top: -40px;
+            margin-top: -30px;
             z-index: 10;
-            width: 80%;
+            width: 90%;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
@@ -130,31 +168,54 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
             display: flex;
             justify-content: center;
-            gap: 30px;
+            gap: clamp(10px, 3vw, 30px);
+            flex-wrap: wrap;
         }
 
         .countdown-item {
             display: flex;
             flex-direction: column;
-            font-size: 2.5rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
             line-height: 1;
+            min-width: 60px;
         }
 
         .countdown-label {
-            font-size: 0.9rem;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
             font-weight: 500;
             text-transform: uppercase;
             margin-top: 5px;
         }
 
         .countdown-colon {
-            font-size: 2.5rem;
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
             margin-top: -5px;
+            display: none;
+        }
+
+        @media (min-width: 481px) {
+            .countdown-colon {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown-bar {
+                gap: 5px;
+                padding: 12px 10px;
+                margin-top: -20px;
+            }
+            .countdown-colon {
+                display: none;
+            }
+            .countdown-item {
+                min-width: 50px;
+            }
         }
 
         /* SECTION TITLES */
         .section-subtitle {
-            font-size: 0.9rem;
+            font-size: clamp(0.7rem, 1.5vw, 0.9rem);
             font-weight: 600;
             color: var(--primary);
             text-transform: uppercase;
@@ -164,11 +225,11 @@
         }
 
         .section-title {
-            font-size: 2.2rem;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
             font-weight: 700;
             color: var(--dark);
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         /* FOOTER */
@@ -176,53 +237,33 @@
             background: var(--dark);
             color: #ccc;
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: clamp(30px, 5vw, 40px) 15px 20px;
             margin-top: 50px;
         }
 
+        footer h5 {
+            font-size: clamp(13px, 2vw, 16px) !important;
+        }
+
+        footer h6 {
+            font-size: clamp(12px, 1.8vw, 13px) !important;
+        }
+
+        footer p {
+            font-size: clamp(11px, 1.5vw, 12px) !important;
+        }
+
+        footer a {
+            font-size: clamp(11px, 1.5vw, 12px) !important;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 25px 15px 15px;
+            }
+        }
+
         /* FLOATING BUTTONS */
-        .float-wa {
-            position: fixed;
-            top: 50%;
-            left: 15px;
-            transform: translateY(-50%);
-            background: #25d366;
-            color: white;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            z-index: 999;
-            transition: all 0.3s;
-        }
-
-        .float-wa:hover {
-            transform: translateY(-50%) scale(1.1);
-            color: white;
-        }
-
-        .float-order {
-            position: fixed;
-            top: calc(50% + 60px);
-            left: -5px;
-            z-index: 999;
-            transition: all 0.3s;
-        }
-
-        .float-order:hover {
-            transform: translateX(5px);
-        }
-
-        .float-order img {
-            width: 100px;
-            border-radius: 0 10px 10px 0;
-            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
-        }
-
         .float-wa {
             position: fixed;
             bottom: 30px;
@@ -251,9 +292,49 @@
             z-index: -1;
         }
 
+        .float-wa:hover {
+            transform: scale(1.1);
+        }
+
+        .float-order {
+            position: fixed;
+            bottom: 100px;
+            left: -5px;
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .float-order:hover {
+            transform: translateX(5px);
+        }
+
+        .float-order img {
+            width: 80px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
         @keyframes wa-pulse {
             0%   { transform: scale(1); opacity: 1; }
             100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .float-wa {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+                bottom: 20px;
+                left: 15px;
+            }
+            
+            .float-order {
+                bottom: 85px;
+            }
+            
+            .float-order img {
+                width: 70px;
+            }
         }
 
         @keyframes pulse {
@@ -280,9 +361,9 @@
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-                <img src="{{ asset('images/logo.jpeg') }}" alt="Logo" class="rounded-circle me-2"
+                <img src="{{ asset('images/mercy-crackers-logo.png') }}" alt="Logo" class="rounded-circle me-2"
                     style="width: 50px; height: 50px; object-fit: cover;">
-                <span style="color: var(--dark);">Ayngaran</span> <span
+                <span style="color: var(--dark);">Mercy</span> <span
                     style="color: var(--primary); margin-left: 5px;">Crackers</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
@@ -327,7 +408,7 @@
     @yield('content')
 
     {{-- FLOATING BUTTONS --}}
-    <a href="https://wa.me/919994332720" class="float-wa" target="_blank">
+    <a href="https://wa.me/919600465085" class="float-wa" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
     <a href="{{ url('quick-enquiry') }}" class="float-order">
@@ -344,12 +425,12 @@
 
       {{-- Brand --}}
       <div class="col-lg-4">
-        <h5 style="color:#fff; font-size:16px; font-weight:600;">🎆 Ayngaran Crackers</h5>
+        <h5 style="color:#fff; font-size:16px; font-weight:600;">🎆 Mercy Crackers</h5>
         <p style="color:rgba(255,255,255,0.6); font-size:12px; line-height:1.7; margin-top:8px;">
           One of the leading crackers shop in Sivakasi, Tamil Nadu. We provide the best crackers online in India at unbelievable prices.
         </p>
         <div class="d-flex gap-2 mt-3">
-          <a href="https://wa.me/919994332720" target="_blank" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;">
+          <a href="https://wa.me/919600465085" target="_blank" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;">
             <i class="fab fa-whatsapp"></i>
           </a>
           <a href="#" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;">
@@ -391,16 +472,16 @@
         <h6 style="color:#fff;font-size:13px;font-weight:600;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #38bdf8;display:inline-block;">Contact Us</h6>
         <div class="d-flex flex-column gap-2">
           <p style="color:rgba(255,255,255,0.6);font-size:12px;margin:0;display:flex;gap:8px;align-items:flex-start;">
-            <i class="fas fa-phone" style="color:#38bdf8;margin-top:2px;"></i> +91 73581 94494
+            <i class="fas fa-phone" style="color:#38bdf8;margin-top:2px;"></i> +91 96004 65085
           </p>
           <p style="color:rgba(255,255,255,0.6);font-size:12px;margin:0;display:flex;gap:8px;align-items:flex-start;">
-            <i class="fas fa-phone" style="color:#38bdf8;margin-top:2px;"></i> +91 99943 32720
+            <i class="fas fa-phone" style="color:#38bdf8;margin-top:2px;"></i> +91 93676 41972
           </p>
           <p style="color:rgba(255,255,255,0.6);font-size:12px;margin:0;display:flex;gap:8px;align-items:flex-start;">
-            <i class="fas fa-envelope" style="color:#38bdf8;margin-top:2px;"></i> aarthitrader09@gmail.com
+            <i class="fas fa-envelope" style="color:#38bdf8;margin-top:2px;"></i> mercycrackers@gmail.com
           </p>
           <p style="color:rgba(255,255,255,0.6);font-size:12px;margin:0;display:flex;gap:8px;align-items:flex-start;">
-            <i class="fas fa-map-marker-alt" style="color:#38bdf8;margin-top:2px;"></i> Sattur-Sivakasi Main Road, Mettamalai – 626 203, Tamil Nadu
+            <i class="fas fa-map-marker-alt" style="color:#38bdf8;margin-top:2px;"></i> 2/192, Kovilpatti to Pasuvandhnai Main Road, Sivanthipatti
           </p>
         </div>
       </div>
@@ -410,7 +491,7 @@
     {{-- Bottom Bar --}}
     <div style="border-top:0.5px solid rgba(255,255,255,0.1);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <p style="color:rgba(255,255,255,0.4);font-size:11px;margin:0;">
-        © {{ date('Y') }} <span style="color:#38bdf8;">Ayngaran Crackers</span>. All Rights Reserved.
+        © {{ date('Y') }} <span style="color:#38bdf8;">Mercy Crackers</span>. All Rights Reserved.
       </p>
       <p style="color:rgba(255,255,255,0.4);font-size:11px;margin:0;">
         🎆 Let us celebrate your Diwali with joy and safety!
